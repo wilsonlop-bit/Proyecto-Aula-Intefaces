@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, maximum_scalable=1.0, minimum-scalable=1.0">
+    <meta http-equiv="X-UA-compatible" content="IE=Edge">
+    <meta name="description" content="Pagina de Inventario">
+    <meta name="description" content="Sistema de inventario">
+    <meta name="description" content="Tienda deportiva">
+    <meta name="author" content="Wilson Lopez">
+    <meta name="keywords" content="Sistema, Página, deportiva, inventario">
+    <link rel="shortcut icon" href="img/icon.png" type="image/png" sizes="16x16">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Pagina deportiva</title>
+</head>
+
+<body>
+
+    <div class="left">
+        <h1>Sistema de Inventario</h1>
+        <p>Gestiona tu almacén deportivo de voleibol de forma eficiente</p>
+    </div>
+
+    <div class="right">
+        <div class="card">
+
+            <div id="caja-login">
+                <h2>Bienvenido</h2>
+                <p>Inicia sesión en tu cuenta</p>
+
+                <form action="index.html">
+                    <div class="input-group">
+                        <label>Usuario</label>
+                        <input type="text" placeholder="Ingresa tu usuario" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" placeholder="Ingresa tu contraseña" required minlength="8">
+                    </div>
+
+                    <button type="submit" class="boton">Iniciar sesión</button>
+
+                    <div class="link">
+                        ¿No tienes una cuenta? <a href="#" onclick="cambiarFormulario(event)">Registrarse</a>
+                    </div>
+                </form>
+            </div>
+
+            <div id="caja-registro" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <p>Únete a nuestro sistema</p>
+
+                <form action="index.html">
+                    <div class="input-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" placeholder="Ingresa tu nombre" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Usuario</label>
+                        <input type="text" placeholder="Crea un usuario" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" placeholder="Crea una contraseña" required minlength="8">
+                    </div>
+
+                    <button type="submit" class="boton">Registrarme</button>
+
+                    <div class="link">
+                        ¿Ya tienes una cuenta? <a href="#" onclick="cambiarFormulario(event)">Iniciar sesión</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function cambiarFormulario(evento) {
+            evento.preventDefault();
+
+            const cajaLogin = document.getElementById("caja-login");
+            const cajaRegistro = document.getElementById("caja-registro");
+
+            if (cajaLogin.style.display !== "none") {
+                cajaLogin.style.display = "none";
+                cajaRegistro.style.display = "block";
+            } else {
+                cajaRegistro.style.display = "none";
+                cajaLogin.style.display = "block";
+            }
+        }
+    </script>
+</body>
+
+</html>

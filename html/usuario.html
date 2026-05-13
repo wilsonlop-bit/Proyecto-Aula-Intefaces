@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Página de Usuarios, Sistema de inventario, Tienda deportiva">
+    <meta name="author" content="Wilson Lopez">
+    <link rel="shortcut icon" href="img/icon.png" type="image/png" sizes="16x16">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Usuarios - VolleyStock</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="/img/voleyball.png" alt="Logo">
+                <div>
+                    <h2>VolleyStock</h2>
+                    <p class="subtitle">Sistema de inventario</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="inventario.html"><i class="fas fa-box"></i> Inventario</a>
+                <a href="usuarios.html" class="active"><i class="fas fa-users"></i> Usuarios</a>
+            </nav>
+
+            <button class="logout">
+                <a href="inicio.html" class="sin-subrayar"><i class="fas fa-sign-out-alt"></i> Salir</a>
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="header">
+                <div>
+                    <h1>Usuarios</h1>
+                    <p>Gestiona los usuarios del sistema</p>
+                </div>
+
+                <button class="btn-add" onclick="abrirModal()">
+                    <i class="fas fa-user-plus"></i> Agregar usuario
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre Completo</th>
+                            <th>Usuario</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th style="text-align: right;">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-usuarios-body">
+                    </tbody>
+                </table>
+
+                <div class="inventory-footer">
+                    <p>Total de usuarios: <strong id="total-usuarios">0</strong></p>
+                    <p>Usuarios activos: <strong class="text-green" id="usuarios-activos">0</strong></p>
+                </div>
+            </div>
+
+            <div id="modalUsuario" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h3>Información del Usuario</h3>
+                    <form id="formUsuario">
+                        <input type="text" id="txtNombre" placeholder="Nombre Completo" required>
+                        <input type="text" id="txtUser" placeholder="Nombre de Usuario" required>
+                        <select id="selRol">
+                            <option value="Administrador">Administrador</option>
+                            <option value="Empleado">Empleado</option>
+                        </select>
+                        <select id="selEstado">
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                        </select>
+                        <div style="margin-top: 25px; display: flex; gap: 15px;">
+                            <button type="button" onclick="cerrarModal()"
+                                style="flex: 1; background-color: #e2e8f0; color: #000000; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px;">
+                                Cancelar
+                            </button>
+                            <button type="button" onclick="guardar()"
+                                style="flex: 1; background-color: #2563eb; color: #ffffff; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px;">
+                                Guardar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../js/usuario.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Página de Inventario, Sistema de inventario, Tienda deportiva">
+    <meta name="author" content="Wilson Lopez">
+    <meta name="keywords" content="Sistema, Página, deportiva, inventario">
+    <link rel="shortcut icon" href="img/icon.png" type="image/png" sizes="16x16">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Pagina deporte</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="/img/voleyball.png" alt="Logo">
+                <div>
+                    <h2>VolleyStock</h2>
+                    <p class="subtitle">Sistema de inventario</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="inventario.html" class="active"><i class="fas fa-box"></i> Inventario</a>
+                <a href="usuario.html"><i class="fas fa-users"></i> Usuarios</a>
+            </nav>
+
+            <button class="logout">
+                <a href="inicio.html" class="sin-subrayar"><i class="fas fa-sign-out-alt"></i> Salir</a>
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="header">
+                <div>
+                    <h1>Inventario</h1>
+                    <p>Gestiona tus productos deportivos</p>
+                </div>
+
+                <button class="btn-add" onclick="abrirModal()">
+                    <i class="fas fa-plus"></i> Agregar producto
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th style="text-align: right;">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-productos-body"></tbody>
+                </table>
+
+                <div class="inventory-footer">
+                    <p>Total de productos: <strong id="total-productos">0</strong></p>
+                    <p>Stock bajo: <strong id="stock-bajo" class="text-red">0</strong></p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="../js/inventario.js"></script>
+    
+  <div id="modalProducto" class="modal" style="display:none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+    <div style="background-color: white; margin: 5% auto; padding: 25px; border-radius: 12px; width: 350px; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+        <h2 style="margin-top: 0;">Nuevo Producto</h2>
+        
+        <label>Nombre:</label>
+        <input type="text" id="nombreNuevo" placeholder="Ej. Balón Mikasa" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+        
+        <label>Tipo:</label>
+        <select id="tipoNuevo" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+            <option value="Balón">Balón</option>
+            <option value="Rodillera">Rodillera</option>
+            <option value="Camiseta">Camiseta</option>
+            <option value="Red">Red</option>
+            <option value="Zapatos">Zapatos</option>
+            <option value="Protección">Protección</option>
+            <option value="Ropa">Ropa</option>
+        </select>
+        
+        <label>Precio:</label>
+        <input type="number" id="precioNuevo" placeholder="0.00" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+        
+        <label>Cantidad:</label>
+        <input type="number" id="cantidadNuevo" placeholder="Cantidad en stock" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+
+        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+            <button onclick="cerrarModal()" style="background: #e5e7eb; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">Cancelar</button>
+            <button onclick="guardarProducto()" style="background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">Guardar</button>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>
