@@ -1,0 +1,492 @@
+/* VARIABLES GLOBALES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  background-color: #ffffff;
+}
+
+/* ESTRUCTURA PRINCIPAL (DASHBOARD E INVENTARIO) */
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px 50px;
+  background-color: #ffffff;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* SIDEBAR Y NAVEGACIÓN */
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #e5e7eb;
+  padding: 15px 10px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 15px;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  background: #c9d300;
+  padding: 10px;
+  border-radius: 12px;
+  filter: invert(1); 
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.logo .subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Menú de Navegación */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #374151;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+nav a i {
+  font-size: 16px;
+}
+
+nav a:hover {
+  background: #e5e7eb;
+}
+
+nav a.active {
+  background: #dbeafe;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+/* Botón Salir */
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-size: 15px;
+  padding: 12px;
+  cursor: pointer;
+  border-top: 1px solid #e5e7eb;
+  margin-top: auto;
+}
+
+.logout i {
+  font-size: 16px;
+}
+
+/* ENCABEZADO (HEADER) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.btn-add {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-add:hover {
+  background: #1d4ed8;
+}
+
+/* TABLA DE INVENTARIO */
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.table-container th,
+.table-container td {
+  padding: 20px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table-container th {
+  background: transparent;
+  font-weight: 600;
+  color: #374151;
+}
+
+.table-container tr:hover {
+  background: #f9fafb;
+}
+
+/* Badges de Stock */
+
+.stock {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.stock.low {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.stock.high {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.stock.verylow {
+  background: rgba(255, 0, 0, 0.27);
+  color: rgb(121, 0, 0);
+}
+
+/* Botones de Acción (Tabla) */
+.edit {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.delete {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* Footer de la Tabla (Totales) */
+.inventory-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 25px;
+  margin-top: 10px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.inventory-footer .text-red {
+  color: #ef4444;
+}
+
+/* OTROS ESTILOS DEL DASHBOARD (Tarjetas, Grid) */
+
+.main { 
+  flex: 1;
+  padding: 30px;
+}
+
+.main h1 {
+  font-size: 1.8em;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.welcome {
+  background: #3498db;
+  color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.welcome h2 {
+  margin-bottom: 10px;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.box h3 {
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.box ul {
+  list-style: none;
+}
+
+.box ul li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.box ul li:last-child {
+  border-bottom: none;
+}
+
+/* Colores para categorías del Dashboard */
+
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 10px; }
+.dot.blue { background: #3498db; }
+.dot.green { background: #2ecc71; }
+.dot.purple { background: #9b59b6; }
+.dot.orange { background: #e67e22; }
+.dot.pink { background: #e84393; }
+.dot.yellow { background: #f1c40f; }
+
+
+/* PÁGINA DE LOGIN  */
+.left {
+  flex: 1;
+  background: linear-gradient(rgba(0, 60, 200, 0.8), rgba(0, 60, 200, 0.8)), no-repeat center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.left h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.left p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.right {
+  flex: 1;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 350px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.card h2 { margin-bottom: 10px; font-size: 1.6em; color: #2c3e50; }
+.card p { margin-bottom: 20px; color: gray; }
+
+
+/* Formularios */
+
+.input-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.input-group label {
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  background: #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  transition: 0.3s;
+}
+
+.input-container select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #111827;
+  cursor: pointer;
+}
+
+/* 8. UTILIDADES */
+
+.sin-subrayar {
+  text-decoration: none;
+  color: inherit;
+}
+
+.Espacio {
+  margin-top: 20px;
+}
+
+.boton {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
+
+.link {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.link a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+
+/* ==========================================================================
+   9. ETIQUETAS DE USUARIOS (BADGES)
+   ========================================================================== */
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Colores de Roles */
+
+.role-admin {
+  background-color: #f3e8ff; 
+  color: #7e22ce;            
+}
+
+.role-employee {
+  background-color: #e0e7ff; 
+  color: #4338ca;           
+}
+
+/* Colores de Estados */
+.status-active {
+  background-color: #dcfce7; 
+  color: #15803d;            
+}
+
+.status-inactive {
+  background-color: #f3f4f6; 
+  color: #4b5563;            
+}
+
+/* Utilidad para el texto verde en el footer */
+.text-green {
+  color: #15803d;
+}
