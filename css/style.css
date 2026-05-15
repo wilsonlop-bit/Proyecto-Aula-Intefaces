@@ -585,3 +585,17 @@ nav a.active {
 .modal-content .btn-delete:hover {
   background-color: #e5e7eb;
 }
+
+ .error-msg {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: -8px;
+            margin-bottom: 4px;
+            display: none;
+        }
+        .success-msg {
+            color: #16a34a;
+            font-size: 13px;
+            margin-top: -8px;
+            display: none;
+        }

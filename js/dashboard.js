@@ -24,7 +24,7 @@ async function cargarProductos() {
         const res = await fetch(URL_PRODUCTOS);
         if (!res.ok) throw new Error("Fallo al conectar con productos");
         const productos = await res.json();
-        
+
         // Tarjetas superiores
         document.getElementById("total-productos").innerText = productos.length;
         const stockBajo = productos.filter(p => p.cantidad < 10).length;
@@ -32,8 +32,8 @@ async function cargarProductos() {
 
         // Productos Recientes
         const ulRecientes = document.getElementById("lista-productos-recientes");
-        ulRecientes.innerHTML = ""; 
-        const recientes = productos.slice(-4).reverse(); 
+        ulRecientes.innerHTML = "";
+        const recientes = productos.slice(-4).reverse();
         recientes.forEach(p => {
             ulRecientes.innerHTML += `<li>${p.nombre} <span>Stock: ${p.cantidad}</span></li>`;
         });
@@ -43,7 +43,7 @@ async function cargarProductos() {
         ulCategorias.innerHTML = "";
         const categoriasCount = {};
         productos.forEach(p => {
-            const tipo = p.tipo || "Sin Categoría"; 
+            const tipo = p.tipo || "Sin Categoría";
             if (!categoriasCount[tipo]) categoriasCount[tipo] = 0;
             categoriasCount[tipo] += p.cantidad;
         });

@@ -3,8 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="description" content="Página de Usuarios, Sistema de inventario, Tienda deportiva">
     <meta name="author" content="Wilson Lopez">
@@ -30,11 +29,11 @@
             <nav>
                 <a href="index.html"><i class="fas fa-home"></i> Dashboard</a>
                 <a href="inventario.html"><i class="fas fa-box"></i> Inventario</a>
-                <a href="usuarios.html" class="active"><i class="fas fa-users"></i> Usuarios</a>
+                <a href="usuario.html" class="active"><i class="fas fa-users"></i> Usuarios</a>
             </nav>
 
-            <button class="logout">
-                <a href="inicio.html" class="sin-subrayar"><i class="fas fa-sign-out-alt"></i> Salir</a>
+            <button class="logout" onclick="cerrarSesion()">
+                <i class="fas fa-sign-out-alt"></i> Salir
             </button>
         </aside>
 
@@ -63,8 +62,7 @@
                         </tr>
                     </thead>
 
-                    <tbody id="tabla-usuarios-body">
-                    </tbody>
+                    <tbody id="tabla-usuarios-body"></tbody>
                 </table>
 
                 <div class="inventory-footer">
@@ -89,11 +87,11 @@
                         </select>
                         <div style="margin-top: 25px; display: flex; gap: 15px;">
                             <button type="button" onclick="cerrarModal()"
-                                style="flex: 1; background-color: #e2e8f0; color: #000000; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px;">
+                                style="flex: 1; background-color: #e2e8f0; color: #000; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px;">
                                 Cancelar
                             </button>
                             <button type="button" onclick="guardar()"
-                                style="flex: 1; background-color: #2563eb; color: #ffffff; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px;">
+                                style="flex: 1; background-color: #2563eb; color: #fff; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px;">
                                 Guardar
                             </button>
                         </div>
@@ -104,6 +102,12 @@
         </main>
     </div>
 
+    <script>
+        function cerrarSesion() {
+            localStorage.removeItem("vs_sesion");
+            window.location.href = "inicio.html";
+        }
+    </script>
     <script src="../js/usuario.js"></script>
 </body>
 

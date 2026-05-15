@@ -3,17 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, user-scalable=no, maximum_scalable=1.0, minimum-scalable=1.0">
-    <meta http-equiv="X-UA-compatible" content="IE=Edge">
-    <meta name="description" content="Pagina de Inventario">
-    <meta name="description" content="Sistema de inventario">
-    <meta name="description" content="Tienda deportiva">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="Sistema de inventario deportivo">
     <meta name="author" content="Wilson Lopez">
-    <meta name="keywords" content="Sistema, Página, deportiva, inventario">
     <link rel="shortcut icon" href="img/icon.png" type="image/png" sizes="16x16">
     <link rel="stylesheet" href="/css/style.css">
-    <title>Pagina deportiva</title>
+    <title>VolleyStock - Iniciar Sesión</title>
+    
 </head>
 
 <body>
@@ -26,66 +23,96 @@
     <div class="right">
         <div class="card">
 
+            <!-- FORMULARIO LOGIN -->
             <div id="caja-login">
                 <h2>Bienvenido</h2>
                 <p>Inicia sesión en tu cuenta</p>
 
-                <form action="index.html">
-                    <div class="input-group">
-                        <label>Usuario</label>
-                        <input type="text" placeholder="Ingresa tu usuario" required>
-                    </div>
+                <div class="input-group">
+                    <label>Usuario</label>
+                    <input type="text" id="login-user" placeholder="Ingresa tu usuario">
+                </div>
 
-                    <div class="input-group">
-                        <label>Contraseña</label>
-                        <input type="password" placeholder="Ingresa tu contraseña" required minlength="8">
-                    </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="login-pass" placeholder="Ingresa tu contraseña" minlength="8">
+                </div>
 
-                    <button type="submit" class="boton">Iniciar sesión</button>
+                <p class="error-msg" id="login-error">Usuario o contraseña incorrectos.</p>
 
-                    <div class="link">
-                        ¿No tienes una cuenta? <a href="#" onclick="cambiarFormulario(event)">Registrarse</a>
-                    </div>
-                </form>
+                <button class="boton" onclick="iniciarSesion()">Iniciar sesión</button>
+
+                <div class="link">
+                    ¿No tienes una cuenta? <a href="#" onclick="cambiarFormulario(event)">Registrarse</a>
+                </div>
             </div>
 
+            <!-- FORMULARIO REGISTRO -->
             <div id="caja-registro" style="display: none;">
                 <h2>Crear Cuenta</h2>
                 <p>Únete a nuestro sistema</p>
 
-                <form action="index.html">
-                    <div class="input-group">
-                        <label>Nombre Completo</label>
-                        <input type="text" placeholder="Ingresa tu nombre" required>
-                    </div>
+                <div class="input-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="reg-nombre" placeholder="Ingresa tu nombre">
+                </div>
 
-                    <div class="input-group">
-                        <label>Usuario</label>
-                        <input type="text" placeholder="Crea un usuario" required>
-                    </div>
+                <div class="input-group">
+                    <label>Usuario</label>
+                    <input type="text" id="reg-user" placeholder="Crea un usuario">
+                </div>
 
-                    <div class="input-group">
-                        <label>Contraseña</label>
-                        <input type="password" placeholder="Crea una contraseña" required minlength="8">
-                    </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="reg-pass" placeholder="Mínimo 8 caracteres" minlength="8">
+                </div>
 
-                    <button type="submit" class="boton">Registrarme</button>
+                <div class="input-group">
+                    <label>Rol</label>
+                    <select id="reg-rol" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; font-size: 14px;">
+                        <option value="Empleado">Empleado</option>
+                        <option value="Administrador">Administrador</option>
+                    </select>
+                </div>
 
-                    <div class="link">
-                        ¿Ya tienes una cuenta? <a href="#" onclick="cambiarFormulario(event)">Iniciar sesión</a>
-                    </div>
-                </form>
+                <p class="error-msg" id="reg-error">El nombre de usuario ya existe.</p>
+                <p class="success-msg" id="reg-success">¡Cuenta creada! Ahora puedes iniciar sesión.</p>
+
+                <button class="boton" onclick="registrar()">Registrarme</button>
+
+                <div class="link">
+                    ¿Ya tienes una cuenta? <a href="#" onclick="cambiarFormulario(event)">Iniciar sesión</a>
+                </div>
             </div>
 
         </div>
     </div>
 
     <script>
+        // ── Inicializar admin por defecto si no hay usuarios ──────────────────
+        function inicializarUsuarios() {
+            const usuarios = JSON.parse(localStorage.getItem("vs_usuarios") || "[]");
+            if (usuarios.length === 0) {
+                const admin = {
+                    id: Date.now(),
+                    nombreCompleto: "Administrador",
+                    nombreUsuario: "admin",
+                    contrasena: "admin123",
+                    rol: "Administrador",
+                    estado: "Activo"
+                };
+                localStorage.setItem("vs_usuarios", JSON.stringify([admin]));
+            }
+        }
+
+        inicializarUsuarios();
+
+        // ── Cambiar entre login y registro ───────────────────────────────────
         function cambiarFormulario(evento) {
             evento.preventDefault();
-
             const cajaLogin = document.getElementById("caja-login");
             const cajaRegistro = document.getElementById("caja-registro");
+            ocultarErrores();
 
             if (cajaLogin.style.display !== "none") {
                 cajaLogin.style.display = "none";
@@ -95,6 +122,121 @@
                 cajaLogin.style.display = "block";
             }
         }
+
+        function ocultarErrores() {
+            document.getElementById("login-error").style.display = "none";
+            document.getElementById("reg-error").style.display = "none";
+            document.getElementById("reg-success").style.display = "none";
+        }
+
+        // ── Iniciar sesión ────────────────────────────────────────────────────
+        function iniciarSesion() {
+            const user = document.getElementById("login-user").value.trim();
+            const pass = document.getElementById("login-pass").value.trim();
+            const errorEl = document.getElementById("login-error");
+
+            if (!user || !pass) {
+                errorEl.textContent = "Por favor completa todos los campos.";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            const usuarios = JSON.parse(localStorage.getItem("vs_usuarios") || "[]");
+            const encontrado = usuarios.find(u =>
+                u.nombreUsuario === user && u.contrasena === pass
+            );
+
+            if (!encontrado) {
+                errorEl.textContent = "Usuario o contraseña incorrectos.";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            if (encontrado.estado === "Inactivo") {
+                errorEl.textContent = "Tu cuenta está inactiva. Contacta al administrador.";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            // Guardar sesión activa
+            localStorage.setItem("vs_sesion", JSON.stringify({
+                id: encontrado.id,
+                nombreCompleto: encontrado.nombreCompleto,
+                nombreUsuario: encontrado.nombreUsuario,
+                rol: encontrado.rol
+            }));
+
+            window.location.href = "index.html";
+        }
+
+        // ── Registrar nuevo usuario ───────────────────────────────────────────
+        function registrar() {
+            const nombre = document.getElementById("reg-nombre").value.trim();
+            const user = document.getElementById("reg-user").value.trim();
+            const pass = document.getElementById("reg-pass").value.trim();
+            const rol = document.getElementById("reg-rol").value;
+            const errorEl = document.getElementById("reg-error");
+            const successEl = document.getElementById("reg-success");
+
+            errorEl.style.display = "none";
+            successEl.style.display = "none";
+
+            if (!nombre || !user || !pass) {
+                errorEl.textContent = "Por favor completa todos los campos.";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            if (pass.length < 8) {
+                errorEl.textContent = "La contraseña debe tener mínimo 8 caracteres.";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            const usuarios = JSON.parse(localStorage.getItem("vs_usuarios") || "[]");
+            const existe = usuarios.find(u => u.nombreUsuario === user);
+
+            if (existe) {
+                errorEl.textContent = "Ese nombre de usuario ya está en uso.";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            const nuevoUsuario = {
+                id: Date.now(),
+                nombreCompleto: nombre,
+                nombreUsuario: user,
+                contrasena: pass,
+                rol: rol,
+                estado: "Activo"
+            };
+
+            usuarios.push(nuevoUsuario);
+            localStorage.setItem("vs_usuarios", JSON.stringify(usuarios));
+
+            // Limpiar campos
+            document.getElementById("reg-nombre").value = "";
+            document.getElementById("reg-user").value = "";
+            document.getElementById("reg-pass").value = "";
+
+            successEl.style.display = "block";
+
+            // Volver al login después de 2 segundos
+            setTimeout(() => {
+                document.getElementById("caja-registro").style.display = "none";
+                document.getElementById("caja-login").style.display = "block";
+                successEl.style.display = "none";
+            }, 2000);
+        }
+
+        // Permitir Enter en los campos de login
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                const loginVisible = document.getElementById("caja-login").style.display !== "none";
+                if (loginVisible) iniciarSesion();
+                else registrar();
+            }
+        });
     </script>
 </body>
 

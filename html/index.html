@@ -3,21 +3,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, user-scalable=no, maximum_scalable=1.0, minimum-scalable=1.0">
-    <meta>
-    <meta http-equiv="X-UA compatible" content="IE-Edge">
-    <meta name="description" content="Pagina de Inventario">
-    <meta name="description" content="Sistema de inventario">
-    <meta name="description" content="Tienda deportiva">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="Sistema de inventario deportivo">
     <meta name="author" content="Wilson Lopez">
     <meta name="keywords" content="Sistema, Página, deportiva, inventario">
-    <link rel="shortcut icon" href=" img/icon.png" type="img/png" sizes="16x16">
+    <link rel="shortcut icon" href="img/icon.png" type="image/png" sizes="16x16">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-
-    <title>Pagina deportes</title>
+    <title>Dashboard - VolleyStock</title>
+</head>
 
 <body>
 
@@ -27,7 +22,6 @@
         <aside class="sidebar">
             <div class="logo">
                 <img class="logoV" src="/img/voleyball.png" alt="VolleyStock Logo">
-
                 <div>
                     <h2>VolleyStock</h2>
                     <p class="subtitle">Sistema de inventario</p>
@@ -37,15 +31,14 @@
             <nav>
                 <a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
                 <a href="inventario.html"><i class="fas fa-box"></i> Inventario</a>
-                <a href="usuario.html"><i class="fas fa-users"></i> Usuarios</a>
+                <!-- Solo visible para Administradores -->
+                <a href="usuario.html" id="nav-usuarios" style="display:none;"><i class="fas fa-users"></i> Usuarios</a>
             </nav>
 
-            <button class="logout"> <a href="inicio.html" class="sin-subrayar"> <i class="fas fa-sign-out-alt"> </i>
-                    Salir </button> </a>
-
+            <button class="logout" onclick="cerrarSesion()">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </button>
         </aside>
-
-
 
         <!-- CONTENIDO -->
         <main class="main">
@@ -53,10 +46,10 @@
             <h1>Dashboard</h1>
             <p class="subtitle">Bienvenido al sistema de gestión de inventario</p>
 
-            <!-- TARJETA AZUL -->
+            <!-- TARJETA BIENVENIDA -->
             <div class="welcome">
-                <h2>¡Hola, Administrador!</h2>
-                <p>Aquí puedes gestionar tu inventario de productos deportivos</p>
+                <h2 id="saludo-usuario">¡Hola!</h2>
+                <p id="rol-usuario">Cargando información de sesión...</p>
             </div>
 
             <!-- CARDS -->
@@ -81,22 +74,93 @@
             <div class="grid">
                 <div class="box">
                     <h3>Productos Recientes</h3>
-                    <ul id="lista-productos-recientes">
-                    </ul>
+                    <ul id="lista-productos-recientes"></ul>
                 </div>
 
                 <div class="box">
                     <h3>Categorías de Productos</h3>
-                    <ul id="lista-categorias">
-                    </ul>
+                    <ul id="lista-categorias"></ul>
                 </div>
             </div>
 
         </main>
-
     </div>
-    <script src="../js/dashboard.js"></script>
+
+    <script>
+        // ── Verificar sesión activa ────────────────────────────────────────────
+        const sesion = JSON.parse(localStorage.getItem("vs_sesion") || "null");
+
+        if (!sesion) {
+            window.location.href = "inicio.html";
+        } else {
+            // Mostrar saludo personalizado según rol
+            document.getElementById("saludo-usuario").textContent = `¡Hola, ${sesion.nombreCompleto}!`;
+
+            if (sesion.rol === "Administrador") {
+                document.getElementById("rol-usuario").textContent = `Rol: Administrador — Tienes acceso completo al sistema`;
+                document.getElementById("nav-usuarios").style.display = "flex";
+            } else {
+                document.getElementById("rol-usuario").textContent = `Rol: Empleado — Puedes consultar el inventario de productos deportivos`;
+            }
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("vs_sesion");
+            window.location.href = "inicio.html";
+        }
+
+        // ── Cargar datos del dashboard ─────────────────────────────────────────
+        const URL_PRODUCTOS = "http://localhost:8080/api/productos";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            cargarUsuarios();
+            cargarProductos();
+        });
+
+        function cargarUsuarios() {
+            const usuarios = JSON.parse(localStorage.getItem("vs_usuarios") || "[]");
+            document.getElementById("total-usuarios").innerText = usuarios.length;
+        }
+
+        async function cargarProductos() {
+            try {
+                const res = await fetch(URL_PRODUCTOS);
+                if (!res.ok) throw new Error("Fallo al conectar con productos");
+                const productos = await res.json();
+
+                document.getElementById("total-productos").innerText = productos.length;
+                const stockBajo = productos.filter(p => p.cantidad < 10).length;
+                document.getElementById("stock-bajo").innerText = stockBajo;
+
+                // Productos Recientes
+                const ulRecientes = document.getElementById("lista-productos-recientes");
+                ulRecientes.innerHTML = "";
+                productos.slice(-4).reverse().forEach(p => {
+                    ulRecientes.innerHTML += `<li>${p.nombre} <span>Stock: ${p.cantidad}</span></li>`;
+                });
+
+                // Categorías
+                const ulCategorias = document.getElementById("lista-categorias");
+                ulCategorias.innerHTML = "";
+                const categoriasCount = {};
+                productos.forEach(p => {
+                    const tipo = p.tipo || "Sin Categoría";
+                    if (!categoriasCount[tipo]) categoriasCount[tipo] = 0;
+                    categoriasCount[tipo] += p.cantidad;
+                });
+
+                const colores = ["blue", "green", "purple", "orange", "pink", "yellow"];
+                let colorIndex = 0;
+                for (const [categoria, total] of Object.entries(categoriasCount)) {
+                    const colorClass = colores[colorIndex % colores.length];
+                    ulCategorias.innerHTML += `<li><span class="dot ${colorClass}"></span> ${categoria} <span>${total}</span></li>`;
+                    colorIndex++;
+                }
+            } catch (error) {
+                console.error("Error cargando productos:", error);
+            }
+        }
+    </script>
 
 </body>
-
 </html>
