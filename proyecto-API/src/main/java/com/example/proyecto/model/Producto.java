@@ -1,11 +1,17 @@
 package com.example.proyecto.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Producto {
     private Long id;
-    private String nombre; // Reordenado para que coincida con el service
+    private String nombre;
     private String tipo;
     private Double precio;
     private Integer cantidad;
+
+    // ✅ Constructor vacío requerido por Jackson para leer el JSON
+    public Producto() {}
 
     public Producto(Long id, String nombre, String tipo, Double precio, Integer cantidad) {
         this.id = id;

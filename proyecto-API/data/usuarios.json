@@ -1,0 +1,11 @@
+[
+  {"id":1,"nombreCompleto":"wilson",
+    "nombreUsuario":"wilson",
+    "rol":"Administrador",
+    "estado":"Activo"},
+
+  {"id":2,"nombreCompleto":"andresfelipe",
+    "nombreUsuario":"andres",
+    "rol":"Administrador",
+    "estado":"Activo"}
+]

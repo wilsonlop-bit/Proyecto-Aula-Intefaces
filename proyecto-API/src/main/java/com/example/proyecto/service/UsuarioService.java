@@ -3,7 +3,6 @@ package com.example.proyecto.service;
 import com.example.proyecto.dto.UsuarioDTO;
 import com.example.proyecto.model.Usuario;
 import com.example.proyecto.repository.UsuarioRepository;
-import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,17 +11,11 @@ import java.util.stream.Collectors;
 
 @Service
 public class UsuarioService {
+
     @Autowired
     private UsuarioRepository repository;
 
-    @PostConstruct
-    public void inicializarDatos() {
-        if (repository.count() == 0) {
-            repository.save(new Usuario(null, "Juan Pérez", "juanperez", "Administrador", "Activo"));
-            repository.save(new Usuario(null, "María González", "mariagonzalez", "Empleado", "Activo"));
-            repository.save(new Usuario(null, "Carlos Rodríguez", "carlosrod", "Empleado", "Activo"));
-        }
-    }
+    // ✅ @PostConstruct eliminado — los datos ya viven en usuarios.json
 
     public List<UsuarioDTO> obtenerTodos() {
         return repository.findAll().stream().map(this::mapToDTO).collect(Collectors.toList());

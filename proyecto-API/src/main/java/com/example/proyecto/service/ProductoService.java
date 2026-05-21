@@ -5,7 +5,7 @@ import com.example.proyecto.exception.NotFoundException;
 import com.example.proyecto.model.Producto;
 import com.example.proyecto.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
-import jakarta.annotation.PostConstruct;
+
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -19,15 +19,7 @@ public class ProductoService {
         this.repository = repository;
     }
 
-    @PostConstruct
-    public void inicializarDatos() {
-        if (repository.count() == 0) {
-            repository.save(new Producto(null, "Balón Mikasa V200W", "Balón", 389900.0, 15));
-            repository.save(new Producto(null, "Rodilleras Asics Gel", "Rodillera", 149900.0, 8));
-            repository.save(new Producto(null, "Red profesional FIVB", "Red", 1299900.0, 5));
-            System.out.println("Productos iniciales cargados con éxito.");
-        }
-    }
+
 
     public ProductoDTO crearProducto(ProductoDTO dto) {
         // Se agregan dto.getTipo() y dto.getCantidad() al constructor

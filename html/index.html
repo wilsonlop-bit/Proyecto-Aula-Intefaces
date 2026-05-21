@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="description" content="Sistema de inventario deportivo">
     <meta name="author" content="Wilson Lopez">
@@ -117,10 +118,19 @@
             cargarProductos();
         });
 
-        function cargarUsuarios() {
-            const usuarios = JSON.parse(localStorage.getItem("vs_usuarios") || "[]");
-            document.getElementById("total-usuarios").innerText = usuarios.length;
+        async function cargarUsuarios() {
+            try {
+                const res = await fetch("http://localhost:8080/api/usuarios");
+                if (!res.ok) throw new Error("Sin respuesta");
+                const usuarios = await res.json();
+                document.getElementById("total-usuarios").innerText = usuarios.length;
+            } catch (error) {
+                console.error("Error cargando usuarios:", error);
+            }
         }
+
+
+
 
         async function cargarProductos() {
             try {
@@ -163,4 +173,5 @@
     </script>
 
 </body>
+
 </html>
